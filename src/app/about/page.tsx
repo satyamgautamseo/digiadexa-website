@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Partners from "@/components/sections/partners";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import styles from "@/components/pages/innerPages.module.css";
 
 export const metadata: Metadata = {
@@ -67,9 +68,24 @@ const engineeringCapabilities = [
 const AboutPage = () => {
     return (
         <main className={styles.innerPage}>
+            {/* AboutPage JSON-LD */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "AboutPage",
+                        name: "About Digiadexa",
+                        description:
+                            "Learn how Digiadexa helps businesses grow through practical search marketing, paid acquisition, websites, custom software, and mobile app development.",
+                        url: "/about",
+                    }),
+                }}
+            />
             {/* 1. Hero */}
             <section className={styles.heroSection}>
                 <div className="container">
+                    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
                     <div className={styles.heroCenter}>
                         <span className={styles.eyebrow}>
                             <i className="ri-building-2-line" aria-hidden="true" />

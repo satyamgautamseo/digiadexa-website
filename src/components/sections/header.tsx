@@ -21,6 +21,7 @@ const megaMenuColumns = [
         items: [
             { label: "Performance Marketing", href: "/services/performance-marketing", icon: "ri-megaphone-line", desc: "Data-led paid campaigns that convert" },
             { label: "Social Media Marketing", href: "/services/social-media-marketing", icon: "ri-share-line", desc: "Build community and brand on social platforms" },
+            { label: "Graphic Design", href: "/services/graphic-design", icon: "ri-palette-line", desc: "Brand identity, social creatives, and ad designs" },
         ],
     },
     {
@@ -33,8 +34,26 @@ const megaMenuColumns = [
     },
 ]
 
+export interface DynamicServiceNavItem {
+    label: string;
+    href: string;
+    category: string;
+    icon: string;
+    desc: string;
+}
+
 /* ─── Component ─────────────────────────────────────────────────── */
-const Header = () => {
+const Header = ({ dynamicServices = [] }: { dynamicServices?: DynamicServiceNavItem[] }) => {
+    const mergedColumns = megaMenuColumns.map((col) => {
+        const existingHrefs = new Set(col.items.map((i) => i.href));
+        const extra = dynamicServices
+            .filter((ds) => ds.category.toLowerCase() === col.heading.toLowerCase() && !existingHrefs.has(ds.href))
+            .map((ds) => ({ label: ds.label, href: ds.href, icon: ds.icon, desc: ds.desc }));
+        return {
+            ...col,
+            items: [...col.items, ...extra],
+        };
+    });
     const [isFixed, setIsFixed] = useState(false)
     const [isMobileOpen, setIsMobileOpen] = useState(false)
     const [isMegaOpen, setIsMegaOpen] = useState(false)   // desktop state (also used as fallback)
@@ -161,7 +180,7 @@ const Header = () => {
                                                             {/* Desktop mega panel */}
                                                             <div className={`mega-menu-panel ${isMegaOpen ? 'mega-open' : ''}`} role="region" aria-label="Services menu">
                                                                 <div className="mega-menu-inner">
-                                                                    {megaMenuColumns.map((col) => (
+                                                                    {mergedColumns.map((col) => (
                                                                         <div key={col.heading} className="mega-menu-col">
                                                                             <h4 className="mega-col-heading">{col.heading}</h4>
                                                                             <ul>
@@ -186,7 +205,7 @@ const Header = () => {
 
                                                             {/* Mobile accordion */}
                                                             <div className={`mega-mobile-panel ${isMobileMegaOpen ? 'mega-mobile-open' : ''}`}>
-                                                                {megaMenuColumns.map((col) => (
+                                                                {mergedColumns.map((col) => (
                                                                     <div key={col.heading} className="mega-mobile-col">
                                                                         <span className="mega-mobile-heading">{col.heading}</span>
                                                                         <ul>
@@ -207,6 +226,11 @@ const Header = () => {
                                                 </li>
                                             )
                                         })}
+                                        <li className="mobile-menu-cta-li">
+                                            <Link href="/contact" className="mobile-menu-cta-btn" onClick={closeMobile}>
+                                                Start Your Project
+                                            </Link>
+                                        </li>
                                     </ul>
                                 </div>
                             </nav>

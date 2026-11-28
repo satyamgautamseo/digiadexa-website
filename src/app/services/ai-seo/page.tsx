@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Partners from "@/components/sections/partners";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import {
     aiSeoProcessData,
     aiSeoServicesIncludedData,
@@ -11,29 +12,45 @@ import AiSeoEnquiryForm from "./AiSeoEnquiryForm";
 import AiSeoFaqSection from "./AiSeoFaqSection";
 import AiSeoHeroVisual from "./AiSeoHeroVisual";
 import styles from "./ai-seo.module.css";
+import { getPageContent, buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "AI SEO Services | Digiadexa — Visibility Across Traditional & AI-Assisted Search",
-    description:
-        "Improve your search presence across traditional and AI-assisted discovery with Digiadexa's AI SEO services. Entity optimization, structured data, content clarity, and transparent reporting.",
-    alternates: {
-        canonical: "/services/ai-seo",
-    },
-    openGraph: {
-        title: "AI SEO Services | Digiadexa",
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+    const pageSeo = await getPageContent("services-ai-seo");
+    return buildPageMetadata(pageSeo, {
+        title: "AI SEO Services | Digiadexa — Visibility Across Traditional & AI-Assisted Search",
         description:
-            "Prepare your brand for AI-assisted search with entity optimization, structured data, and content built for both traditional and AI discovery.",
-        url: "/services/ai-seo",
-        type: "website",
-    },
-};
+            "Improve your search presence across traditional and AI-assisted discovery with Digiadexa's AI SEO services. Entity optimization, structured data, content clarity, and transparent reporting.",
+        path: "/services/ai-seo",
+    });
+}
 
 const AiSeoServicesPage = () => {
+    const serviceJsonLd = buildServiceJsonLd({
+        name: "AI SEO Services",
+        description:
+            "Entity optimization, structured data, content clarity, and search visibility across traditional and AI-assisted discovery by Digiadexa.",
+        path: "/services/ai-seo",
+        serviceType: "AI Search Engine Optimization",
+    });
+
     return (
         <main className={styles.aiSeoPage}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+            />
             {/* 1. Hero */}
             <section className={styles.heroSection}>
                 <div className="container">
+                    <Breadcrumbs
+                        items={[
+                            { label: "Home", href: "/" },
+                            { label: "Services", href: "/#service" },
+                            { label: "AI SEO Services" },
+                        ]}
+                    />
                     <div className="row align-items-center g-4 g-lg-5">
                         <div className="col-lg-6">
                             <div className={styles.heroIntro}>

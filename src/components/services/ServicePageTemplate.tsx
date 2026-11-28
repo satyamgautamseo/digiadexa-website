@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Partners from "@/components/sections/partners";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { buildServiceJsonLd } from "@/lib/seo";
 import ServiceEnquiryForm, { ServiceEnquiryConfig } from "./ServiceEnquiryForm";
 import ServiceFaqSection, { ServiceFaqConfig } from "./ServiceFaqSection";
 import styles from "./servicePage.module.css";
@@ -50,19 +52,46 @@ export interface ServicePageConfig {
     processSteps: ServiceProcessStep[];
     enquiry: ServiceEnquiryConfig;
     faq: ServiceFaqConfig;
+    /** Used to build Service JSON-LD. Provide the absolute canonical URL e.g. https://digiadexa.com/services/local-seo */
+    serviceUrl?: string;
+    /** Short description used in Service JSON-LD */
+    serviceDescription?: string;
 }
 
 interface ServicePageTemplateProps {
     config: ServicePageConfig;
     heroVisual: ReactNode;
+    servicePath?: string;
 }
 
-const ServicePageTemplate = ({ config, heroVisual }: ServicePageTemplateProps) => {
+const ServicePageTemplate = ({ config, heroVisual, servicePath }: ServicePageTemplateProps) => {
+    const resolvedPath = servicePath || config.serviceUrl;
+    const serviceJsonLd = resolvedPath
+        ? buildServiceJsonLd({
+              name: config.enquiry.defaultService || config.eyebrow,
+              description: config.serviceDescription || config.heroDescription,
+              path: resolvedPath,
+          })
+        : null;
+
     return (
         <main className={styles.servicePage}>
-            {/* 1. Hero */}
+            {/* Service JSON-LD */}
+            {serviceJsonLd && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+                />
+            )}
             <section className={styles.heroSection}>
                 <div className="container">
+                    <Breadcrumbs
+                        items={[
+                            { label: "Home", href: "/" },
+                            { label: "Services", href: "/#service" },
+                            { label: config.enquiry.defaultService || config.eyebrow },
+                        ]}
+                    />
                     <div className="row align-items-center g-4 g-lg-5">
                         <div className="col-lg-6">
                             <div className={styles.heroIntro}>

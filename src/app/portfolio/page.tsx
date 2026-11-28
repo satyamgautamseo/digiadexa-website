@@ -1,50 +1,71 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PortfolioGrid from "./PortfolioGrid";
+import prisma from "@/lib/prisma";
+import { buildPageMetadata, getPageContent } from "@/lib/seo";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PortfolioGrid, { type PublishedPortfolioCard } from "./PortfolioGrid";
 import styles from "@/components/pages/innerPages.module.css";
 
-export const metadata: Metadata = {
-    title: "Portfolio & Concept Demos | Digiadexa — Marketing, Web & Software Blueprints",
-    description:
-        "Explore Digiadexa's concept demos across SEO, AI SEO, Local SEO, performance marketing, social media, website development, software portals, and mobile apps.",
-    alternates: {
-        canonical: "/portfolio",
-    },
-    openGraph: {
-        title: "Portfolio & Concept Demos | Digiadexa",
-        description:
-            "Interactive concept blueprints showing how Digiadexa structures search, paid media, websites, software, and mobile apps.",
-        url: "/portfolio",
-        type: "website",
-    },
-};
+export const dynamic = "force-dynamic";
 
-const PortfolioPage = () => {
+export async function generateMetadata(): Promise<Metadata> {
+    const pageSeo = await getPageContent("portfolio");
+    return buildPageMetadata(pageSeo, {
+        title: "Portfolio & Concept Demos | Digiadexa — Marketing, Web & Software Blueprints",
+        description:
+            "Explore Digiadexa's published work and concept demos across SEO, AI SEO, Local SEO, performance marketing, social media, website development, software portals, and mobile apps.",
+        path: "/portfolio",
+    });
+}
+
+const PortfolioPage = async () => {
+    let dbProjects: PublishedPortfolioCard[] = [];
+    try {
+        dbProjects = await prisma.portfolioProject.findMany({
+            where: { status: "published" },
+            orderBy: [{ featured: "desc" }, { displayOrder: "asc" }, { publishedAt: "desc" }],
+            select: {
+                slug: true,
+                title: true,
+                category: true,
+                shortDescription: true,
+                coverImage: true,
+                coverImageAlt: true,
+                serviceType: true,
+                industry: true,
+                tags: true,
+            },
+        });
+    } catch {
+        dbProjects = [];
+    }
+
     return (
         <main className={styles.innerPage}>
             {/* 1. Hero */}
             <section className={styles.heroSection}>
                 <div className="container">
+                    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Portfolio" }]} />
                     <div className={styles.heroCenter}>
                         <span className={styles.eyebrow}>
                             <i className="ri-folder-open-line" aria-hidden="true" />
                             PORTFOLIO &amp; CONCEPT DEMOS
                         </span>
                         <h1 className={styles.heroTitle}>
-                            Concept blueprints across{" "}
+                            Selected work &amp; blueprints across{" "}
                             <span className={styles.heroHighlight}>marketing &amp; software</span>
                         </h1>
                         <p className={styles.heroDescription}>
-                            Browse clearly labelled concept demos illustrating how Digiadexa structures SEO, paid acquisition, websites, portals, and mobile apps. Approved client case studies will be added here as they are published.
+                            Browse published Digiadexa projects and clearly labelled concept demos illustrating how we structure SEO, paid acquisition, websites, portals, and mobile apps.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* 2. Filterable Concept Grid */}
+            {/* 2. Filterable Portfolio Grid */}
             <section className={styles.sectionBlock} style={{ paddingTop: "16px" }}>
                 <div className="container">
-                    <PortfolioGrid />
+                    <PortfolioGrid dbProjects={dbProjects} />
                 </div>
             </section>
 

@@ -626,3 +626,107 @@ export const AppDevelopmentHeroVisual = () => (
         </div>
     </div>
 );
+
+/* 7. Graphic Design Hero Visual */
+export const GraphicDesignHeroVisual = () => (
+    <div
+        className={styles.dashboardStage}
+        aria-label="Illustrative graphic design workspace showing brand identity, social media creatives, and ad designs"
+    >
+        <div className={styles.browserFrame}>
+            <div className={styles.browserBar}>
+                <div className={styles.browserDots} aria-hidden="true">
+                    <span className={styles.dotRed} />
+                    <span className={styles.dotYellow} />
+                    <span className={styles.dotGreen} />
+                </div>
+                <div className={styles.browserUrl}>
+                    <i className="ri-palette-line" aria-hidden="true" />
+                    <span>brand-studio / creative-system</span>
+                </div>
+                <span className={styles.browserBadge}>
+                    <i className="ri-pen-nib-line" aria-hidden="true" /> Brand &amp; Visuals
+                </span>
+            </div>
+
+            <div className={styles.browserBody}>
+                {/* Brand Identity & Social/Ad Creative Previews */}
+                <div className={styles.adPlatformsRow}>
+                    <div className={styles.adPreviewCard}>
+                        <div className={styles.adPreviewBadge}>
+                            <i className="ri-pen-nib-line" aria-hidden="true" />
+                            <span>Brand Identity</span>
+                        </div>
+                        <div className={styles.adMockTitle}>Logo, Type &amp; Color System</div>
+                        <div className={styles.adMockText}>
+                            Consistent visual guidelines, primary marks, and palette tokens for digital &amp; print.
+                        </div>
+                        <span className={styles.adMockCta}>Brand Guidelines</span>
+                    </div>
+
+                    <div className={styles.adPreviewCard}>
+                        <div className={styles.adPreviewBadge}>
+                            <i className="ri-advertisement-line" aria-hidden="true" />
+                            <span>Social &amp; Ad Creatives</span>
+                        </div>
+                        <div className={styles.adMockTitle}>Campaign &amp; Feed Layouts</div>
+                        <div className={styles.adMockText}>
+                            Scroll-stopping carousels, static ad variations, and launch banners built for clarity.
+                        </div>
+                        <span className={styles.adMockCta}>Creative Kit</span>
+                    </div>
+                </div>
+
+                {/* Deliverable Checklist */}
+                <div className={styles.visualCard}>
+                    <div className={styles.visualHeader}>
+                        <span className={styles.visualTag}>
+                            <i className="ri-stack-line" aria-hidden="true" /> Creative Deliverables
+                        </span>
+                        <span className={styles.visualPill}>Web &amp; Print Ready</span>
+                    </div>
+                    <div className={styles.checkGrid}>
+                        <div className={styles.checkItem}>
+                            <i className="ri-checkbox-circle-line" aria-hidden="true" />
+                            <span>Brand Identity &amp; Logos</span>
+                        </div>
+                        <div className={styles.checkItem}>
+                            <i className="ri-checkbox-circle-line" aria-hidden="true" />
+                            <span>Social Media Carousels</span>
+                        </div>
+                        <div className={styles.checkItem}>
+                            <i className="ri-checkbox-circle-line" aria-hidden="true" />
+                            <span>Performance Ad Designs</span>
+                        </div>
+                        <div className={styles.checkItem}>
+                            <i className="ri-checkbox-circle-line" aria-hidden="true" />
+                            <span>Pitch Decks &amp; Source Files</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div className={styles.floatingCardsRow}>
+            <div className={styles.floatingCard}>
+                <div className={styles.floatingCardIcon}>
+                    <i className="ri-palette-line" aria-hidden="true" />
+                </div>
+                <div>
+                    <div className={styles.floatingCardTitle}>Brand &amp; Ad Creatives</div>
+                    <div className={styles.floatingCardSub}>Identity, social &amp; campaigns</div>
+                </div>
+            </div>
+
+            <div className={`${styles.floatingCard} ${styles.floatingCardDark}`}>
+                <div className={styles.floatingCardIcon}>
+                    <i className="ri-folder-zip-line" aria-hidden="true" />
+                </div>
+                <div>
+                    <div className={styles.floatingCardTitle}>Editable Source Files</div>
+                    <div className={styles.floatingCardSub}>Ready for web, social &amp; print</div>
+                </div>
+            </div>
+        </div>
+    </div>
+);

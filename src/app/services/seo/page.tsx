@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Partners from "@/components/sections/partners";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import {
     relatedSeoServicesData,
     seoProcessData,
@@ -12,29 +13,45 @@ import SeoEnquiryForm from "./SeoEnquiryForm";
 import SeoFaqSection from "./SeoFaqSection";
 import SeoHeroVisual from "./SeoHeroVisual";
 import styles from "./seo.module.css";
+import { getPageContent, buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "SEO Services | Digiadexa — Search Strategy, Technical & Content SEO",
-    description:
-        "Build stronger search visibility with Digiadexa's SEO services. Technical SEO, keyword and topic research, on-page optimization, content strategy, authority building, and transparent reporting.",
-    alternates: {
-        canonical: "/services/seo",
-    },
-    openGraph: {
-        title: "SEO Services | Digiadexa",
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+    const pageSeo = await getPageContent("services-seo");
+    return buildPageMetadata(pageSeo, {
+        title: "SEO Services | Digiadexa — Search Strategy, Technical & Content SEO",
         description:
-            "Smarter SEO built around technical clarity, search intent, helpful content, and ongoing measurement.",
-        url: "/services/seo",
-        type: "website",
-    },
-};
+            "Build stronger search visibility with Digiadexa's SEO services. Technical SEO, keyword and topic research, on-page optimization, content strategy, authority building, and transparent reporting.",
+        path: "/services/seo",
+    });
+}
 
 const SeoServicesPage = () => {
+    const serviceJsonLd = buildServiceJsonLd({
+        name: "SEO Services",
+        description:
+            "Search strategy, technical SEO, keyword and topic research, on-page optimization, content strategy, authority building, and transparent monthly reporting by Digiadexa.",
+        path: "/services/seo",
+        serviceType: "Search Engine Optimization",
+    });
+
     return (
         <main className={styles.seoPage}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+            />
             {/* 1. Hero */}
             <section className={styles.heroSection}>
                 <div className="container">
+                    <Breadcrumbs
+                        items={[
+                            { label: "Home", href: "/" },
+                            { label: "Services", href: "/#service" },
+                            { label: "SEO Services" },
+                        ]}
+                    />
                     <div className="row align-items-center g-4 g-lg-5">
                         <div className="col-lg-6">
                             <div className={styles.heroIntro}>

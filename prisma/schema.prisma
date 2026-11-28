@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String   @default("Admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id              Int       @id @default(autoincrement())
+  title           String    @db.VarChar(500)
+  slug            String    @unique @db.VarChar(500)
+  excerpt         String?   @db.Text
+  body            String?   @db.LongText
+  featuredImage   String?   @db.VarChar(1000)
+  imageAlt        String?   @db.VarChar(500)
+  author          String    @default("Digiadexa") @db.VarChar(200)
+  category        String?   @db.VarChar(200)
+  tags            String?   @db.Text
+  status          String    @default("draft") @db.VarChar(20)
+  publishedAt     DateTime?
+  seoTitle        String?   @db.VarChar(500)
+  metaDescription String?   @db.Text
+  canonicalUrl    String?   @db.VarChar(1000)
+  ogTitle         String?   @db.VarChar(500)
+  ogDescription   String?   @db.Text
+  ogImage         String?   @db.VarChar(1000)
+  noIndex         Boolean   @default(false)
+  faqs            String?   @db.LongText
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([category])
+  @@index([slug])
+}
+
+model Lead {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(300)
+  email      String   @db.VarChar(300)
+  company    String?  @db.VarChar(300)
+  website    String?  @db.VarChar(500)
+  service    String   @db.VarChar(300)
+  message    String   @db.Text
+  sourcePage String?  @db.VarChar(500)
+  status     String   @default("new") @db.VarChar(30)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model SiteSetting {
+  id                    Int      @id @default(autoincrement())
+  businessName          String   @default("Digiadexa") @db.VarChar(300)
+  email                 String?  @db.VarChar(300)
+  phone                 String?  @db.VarChar(100)
+  whatsappNumber        String?  @db.VarChar(50)
+  businessAddress       String?  @db.Text
+  serviceArea           String?  @db.VarChar(300)
+  openingHours          String?  @db.VarChar(300)
+  mapEmbedUrl           String?  @db.Text
+  logoHeaderUrl         String?  @db.VarChar(1000)
+  logoFooterUrl         String?  @db.VarChar(1000)
+  facebookUrl           String?  @db.VarChar(500)
+  instagramUrl          String?  @db.VarChar(500)
+  linkedinUrl           String?  @db.VarChar(500)
+  twitterUrl            String?  @db.VarChar(500)
+  youtubeUrl            String?  @db.VarChar(500)
+  defaultSeoTitleSuffix String?  @db.VarChar(200)
+  defaultMetaDesc       String?  @db.Text
+  defaultOgImage        String?  @db.VarChar(1000)
+  defaultOgImageAlt     String?  @db.VarChar(500)
+  localBusinessVerified Boolean  @default(false)
+  updatedAt             DateTime @updatedAt
+}
+
+model PageContent {
+  id              Int      @id @default(autoincrement())
+  pageKey         String   @unique @db.VarChar(100)
+  pageTitle       String   @db.VarChar(300)
+  sections        String?  @db.LongText
+  seoTitle        String?  @db.VarChar(500)
+  metaDescription String?  @db.Text
+  canonicalUrl    String?  @db.VarChar(1000)
+  ogTitle         String?  @db.VarChar(500)
+  ogDescription   String?  @db.Text
+  ogImage         String?  @db.VarChar(1000)
+  ogImageAlt      String?  @db.VarChar(500)
+  noIndex         Boolean  @default(false)
+  noFollow        Boolean  @default(false)
+  updatedAt       DateTime @updatedAt
+}
+
+model Service {
+  id               Int       @id @default(autoincrement())
+  name             String    @db.VarChar(300)
+  slug             String    @unique @db.VarChar(300)
+  shortDescription String?   @db.Text
+  eyebrow          String?   @db.VarChar(200)
+  eyebrowIcon      String?   @db.VarChar(100)
+  heroHeading      String?   @db.VarChar(500)
+  heroHighlight    String?   @db.VarChar(300)
+  heroDescription  String?   @db.Text
+  image            String?   @db.VarChar(1000)
+  imageAlt         String?   @db.VarChar(500)
+  icon             String?   @db.VarChar(100)
+  ctaLabel         String?   @db.VarChar(200)
+  ctaLink          String?   @db.VarChar(500)
+  category         String    @default("Marketing") @db.VarChar(150)
+  sections         String?   @db.LongText
+  faqs             String?   @db.LongText
+  displayOrder     Int       @default(0)
+  featured         Boolean   @default(false)
+  status           String    @default("draft") @db.VarChar(20)
+  publishedAt      DateTime?
+  seoTitle         String?   @db.VarChar(500)
+  metaDescription  String?   @db.Text
+  canonicalUrl     String?   @db.VarChar(1000)
+  ogTitle          String?   @db.VarChar(500)
+  ogDescription    String?   @db.Text
+  ogImage          String?   @db.VarChar(1000)
+  ogImageAlt       String?   @db.VarChar(500)
+  noIndex          Boolean   @default(false)
+  noFollow         Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([status, displayOrder])
+  @@index([category])
+  @@index([slug])
+}
+
+model PortfolioProject {
+  id               Int       @id @default(autoincrement())
+  title            String    @db.VarChar(400)
+  slug             String    @unique @db.VarChar(400)
+  clientName       String?   @db.VarChar(300)
+  shortDescription String?   @db.Text
+  industry         String?   @db.VarChar(200)
+  serviceType      String?   @db.VarChar(200)
+  coverImage       String?   @db.VarChar(1000)
+  coverImageAlt    String?   @db.VarChar(500)
+  gallery          String?   @db.LongText
+  overview         String?   @db.LongText
+  challenge        String?   @db.LongText
+  strategy         String?   @db.LongText
+  workDelivered    String?   @db.LongText
+  outcome          String?   @db.LongText
+  results          String?   @db.LongText
+  resultsConfirmed Boolean   @default(false)
+  projectUrl       String?   @db.VarChar(1000)
+  completionDate   String?   @db.VarChar(100)
+  category         String    @default("Web & Software") @db.VarChar(150)
+  tags             String?   @db.Text
+  featured         Boolean   @default(false)
+  displayOrder     Int       @default(0)
+  status           String    @default("draft") @db.VarChar(20)
+  publishedAt      DateTime?
+  seoTitle         String?   @db.VarChar(500)
+  metaDescription  String?   @db.Text
+  canonicalUrl     String?   @db.VarChar(1000)
+  ogTitle          String?   @db.VarChar(500)
+  ogDescription    String?   @db.Text
+  ogImage          String?   @db.VarChar(1000)
+  ogImageAlt       String?   @db.VarChar(500)
+  noIndex          Boolean   @default(false)
+  noFollow         Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([status, displayOrder])
+  @@index([category])
+  @@index([slug])
+}
+
+model MediaAsset {
+  id        Int      @id @default(autoincrement())
+  url       String   @db.VarChar(1000)
+  publicId  String?  @db.VarChar(500)
+  provider  String   @default("database") @db.VarChar(50)
+  altText   String?  @db.VarChar(500)
+  fileName  String   @db.VarChar(400)
+  mimeType  String   @db.VarChar(150)
+  sizeBytes Int      @default(0)
+  width     Int?
+  height    Int?
+  data      Bytes?   @db.LongBlob
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model SlugRedirect {
+  id        Int      @id @default(autoincrement())
+  entity    String   @db.VarChar(30)
+  oldSlug   String   @db.VarChar(500)
+  newSlug   String   @db.VarChar(500)
+  createdAt DateTime @default(now())
+
+  @@unique([entity, oldSlug])
+  @@index([entity, oldSlug])
+}

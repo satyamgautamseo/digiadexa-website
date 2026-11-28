@@ -66,8 +66,18 @@ const Footer = () => {
                             <div className="footer-widget">
                                 <h5>Get in Touch</h5>
                                 <ul className="footer-links footer-contact-info">
-                                    <li><i className="ri-mail-line" /> <a href="mailto:hello@digiadexa.com">hello@digiadexa.com</a></li>
-                                    <li><i className="ri-map-pin-line" /> India</li>
+                                    <li>
+                                        <i className="ri-mail-line" />
+                                        <a href="mailto:hello@digiadexa.com">hello@digiadexa.com</a>
+                                    </li>
+                                    <li>
+                                        <i className="ri-phone-line" />
+                                        <a href="tel:+17323472631">+1 (732) 347-2631</a>
+                                    </li>
+                                    <li>
+                                        <i className="ri-map-pin-line" />
+                                        <span>657 Barron Ave Woodbridge NJ 07095-3104</span>
+                                    </li>
                                 </ul>
                             </div>
                         </div>

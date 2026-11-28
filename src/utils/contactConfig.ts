@@ -9,9 +9,10 @@
  */
 export const DIGIADEXA_CONTACT_CONFIG = {
     email: "hello@digiadexa.com",
-    region: "India",
-    businessAddress: "",
-    mapEmbedUrl: "",
+    phone: "+1 (732) 347-2631",
+    region: "USA & India",
+    businessAddress: "657 Barron Ave Woodbridge NJ 07095-3104",
+    mapEmbedUrl: "https://maps.google.com/maps?q=657+Barron+Ave+Woodbridge+NJ+07095-3104&t=&z=15&ie=UTF8&iwloc=&output=embed",
     /**
      * WhatsApp Business number — digits only, include country code.
      * Example: "919876543210" for +91 98765 43210 (India).

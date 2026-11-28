@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DIGIADEXA_CONTACT_CONFIG } from "@/utils/contactConfig";
 import ContactPageForm from "./ContactPageForm";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import styles from "@/components/pages/innerPages.module.css";
 
 export const metadata: Metadata = {
@@ -25,9 +26,24 @@ const ContactPage = () => {
 
     return (
         <main className={styles.innerPage}>
+            {/* ContactPage JSON-LD */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "ContactPage",
+                        name: "Contact Digiadexa",
+                        description:
+                            "Get in touch with Digiadexa to discuss SEO, AI SEO, performance marketing, social media, website development, custom software, or mobile app projects.",
+                        url: "/contact",
+                    }),
+                }}
+            />
             {/* 1. Hero */}
             <section className={styles.heroSection}>
                 <div className="container">
+                    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
                     <div className={styles.heroCenter}>
                         <span className={styles.eyebrow}>
                             <i className="ri-chat-3-line" aria-hidden="true" />
@@ -52,14 +68,21 @@ const ContactPage = () => {
                             <div className={styles.cardIconBox}>
                                 <i className="ri-mail-line" aria-hidden="true" />
                             </div>
-                            <h3>Email Us</h3>
-                            <p>
+                            <h3>Email &amp; Phone</h3>
+                            <p style={{ marginBottom: 6 }}>
                                 Write directly to{" "}
                                 <a href={`mailto:${DIGIADEXA_CONTACT_CONFIG.email}`} style={{ color: "var(--primary-color)", fontWeight: 600 }}>
                                     {DIGIADEXA_CONTACT_CONFIG.email}
-                                </a>{" "}
-                                for proposals or questions.
+                                </a>
                             </p>
+                            {DIGIADEXA_CONTACT_CONFIG.phone && (
+                                <p style={{ margin: 0 }}>
+                                    Call us:{" "}
+                                    <a href={`tel:${DIGIADEXA_CONTACT_CONFIG.phone.replace(/[^+\d]/g, "")}`} style={{ color: "var(--primary-color)", fontWeight: 600 }}>
+                                        {DIGIADEXA_CONTACT_CONFIG.phone}
+                                    </a>
+                                </p>
+                            )}
                         </div>
 
                         <div className={styles.cardBox}>
