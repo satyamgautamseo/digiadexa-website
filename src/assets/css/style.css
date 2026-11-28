@@ -3872,9 +3872,9 @@ ul.blog_pagination li a:hover {
     color: rgba(255, 255, 255, 0.72);
 }
 
-.footer-links li a,
-.footer-links li span {
-    color: rgba(255, 255, 255, 0.75);
+.digiadexa-footer .footer-links li a,
+.digiadexa-footer .footer-links li span {
+    color: rgba(255, 255, 255, 0.8) !important;
     font-size: 15px;
     transition: 0.3s;
     cursor: pointer;

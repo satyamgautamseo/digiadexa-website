@@ -15,8 +15,8 @@ export const DIGIADEXA_CONTACT_CONFIG = {
     mapEmbedUrl: "https://maps.google.com/maps?q=657+Barron+Ave+Woodbridge+NJ+07095-3104&t=&z=15&ie=UTF8&iwloc=&output=embed",
     /**
      * WhatsApp Business number — digits only, include country code.
-     * Example: "919876543210" for +91 98765 43210 (India).
+     * Example: "17323472631" for +1 (732) 347-2631.
      * Leave empty ("") to hide the WhatsApp button until a number is configured.
      */
-    whatsappNumber: "919999999999", // ← REPLACE with Digiadexa's real WhatsApp Business number
+    whatsappNumber: "17323472631",
 };
